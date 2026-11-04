@@ -13,7 +13,10 @@
   justify-content: center;
   gap: 20px;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+  /* Fail-safe: fade out on its own, even if the scripts are still downloading */
+  animation: loader-out 0.3s ease 0.45s forwards;
 }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 .loader.hidden {
   opacity: 0;
   visibility: hidden;

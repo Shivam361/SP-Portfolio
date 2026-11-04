@@ -60,7 +60,9 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
       onUpdate: () => { loaderText.innerText = Math.round(counter.val) + '%'; }
     });
   }
-  setTimeout(release, 700);
+  // The CSS fail-safe fade ends ~0.75s after first paint; never hold the hero longer than that.
+  const elapsed = (performance && performance.now) ? performance.now() : 0;
+  setTimeout(release, Math.max(0, 700 - Math.max(0, elapsed - 500)));
 })();
 
 window.addEventListener('load', () => {
