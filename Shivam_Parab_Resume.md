@@ -52,12 +52,12 @@ Results-driven Software Engineer with an MSc in Software Engineering and 4+ year
 
 ### Junior Game Developer (Internship)
 
-**Infinity27 Studio** | Jul 2023
+**Infinity27 Studio** (Skills Bootcamp) | Jul 2023
 
-- Engineered the 'Leech Blade' spell system for _Samsara_ (shipped on Steam), implementing gameplay logic in **Unreal Engine 5** using C++ and Blueprint scripting.
+- Prototyped a 'Leech Blade' spell for _Samsara_, a game live on Steam, implementing gameplay logic in **Unreal Engine 5** using C++ and Blueprint scripting during a 1-month skills bootcamp.
 - Operated within a professional **Agile/Scrum** workflow with daily standups, sprint planning, and retrospectives.
 - Managed source code using **Perforce** and task tracking via **Hansoft**, adhering to studio coding standards and file organisation conventions.
-- Performed systematic **QA testing**, identifying and resolving critical gameplay bugs prior to release.
+- Tested the spell in-engine with **QA testing**, fixing the gameplay bugs found.
 
 ### Finance Officer — Video Games Union
 
