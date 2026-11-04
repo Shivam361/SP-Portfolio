@@ -11,6 +11,18 @@
     animation: none !important;
     width: 100% !important;
   }
+
+  /* Stop every looping decoration; content stays where it is. */
+  .skills__ticker-track,
+  .github-repo-skeleton,
+  .tag:hover {
+    animation: none !important;
+  }
+  .loader { display: none !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ─── CASE STUDY (PROJECT DETAIL PAGE) ────────────────── */

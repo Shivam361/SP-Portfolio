@@ -19,28 +19,51 @@ const UI = {
   root: document.documentElement
 };
 
-// ─── PAGE LOADER & SWUP INIT ───────────────────────────
-window.addEventListener('load', () => {
+// ─── MOTION PREFERENCE ─────────────────────────────────
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ─── PAGE LOADER ───────────────────────────────────────
+// The loader used to wait for window 'load' plus 1s, which held the page
+// behind it for 5s+ on a throttled phone. Now it shows only on the first
+// visit to the home page, and for at most ~700ms. Case studies, repeat
+// visits and reduced-motion users skip it.
+(function initLoader() {
   const loader = document.getElementById('loader');
-  if (loader) {
-    const loaderText = loader.querySelector('.loader__text');
-    if (loaderText && typeof gsap !== 'undefined') {
-      const counter = { val: 0 };
-      gsap.to(counter, {
-        val: 100,
-        duration: 0.9,
-        ease: 'power2.out',
-        onUpdate: () => { loaderText.innerText = Math.round(counter.val) + '%'; }
-      });
-    }
+  let seen = false;
+  try { seen = sessionStorage.getItem('sp-loader-seen') === '1'; } catch (e) {}
+  const isHome = !!document.querySelector('.hero');
+  const skip = !loader || REDUCED_MOTION || seen || !isHome;
 
-    setTimeout(() => {
-      loader.classList.add('hidden');
-      if (heroTl) heroTl.play();
-      if (caseHeroTl) caseHeroTl.play();
-    }, 1000);
+  let released = false;
+  function release() {
+    if (released) return;
+    released = true;
+    if (loader) loader.classList.add('hidden');
+    try { sessionStorage.setItem('sp-loader-seen', '1'); } catch (e) {}
+    if (heroTl) heroTl.play();
+    if (caseHeroTl) caseHeroTl.play();
   }
+  if (skip) {
+    if (loader) {
+      loader.style.transition = 'none';
+      loader.classList.add('hidden');
+    }
+    // Timelines are built later in this file; play them once they exist.
+    window.__loaderSkipped = true;
+    return;
+  }
+  const loaderText = loader.querySelector('.loader__text');
+  if (loaderText && typeof gsap !== 'undefined') {
+    const counter = { val: 0 };
+    gsap.to(counter, {
+      val: 100, duration: 0.6, ease: 'power2.out',
+      onUpdate: () => { loaderText.innerText = Math.round(counter.val) + '%'; }
+    });
+  }
+  setTimeout(release, 700);
+})();
 
+window.addEventListener('load', () => {
   // Bind Swup Framework — only on http/https (Swup uses fetch() which is blocked on file://)
   const isServed = window.location.protocol.startsWith('http');
   if (typeof Swup !== 'undefined' && isServed) {
@@ -72,7 +95,7 @@ window.addEventListener('load', () => {
       if (typeof lenis !== 'undefined') lenis.scrollTo(0, { immediate: true });
     });
 
-    swup.hooks.on('page:view', () => {
+    swup.hooks.on('page:view', (visit) => {
       // Clean previous scroll states & listeners
       ScrollTrigger.getAll().forEach(t => t.kill());
       window.scrollTo(0, 0);
@@ -84,9 +107,14 @@ window.addEventListener('load', () => {
       // titles on case study pages) fire their animations immediately.
       setTimeout(() => { ScrollTrigger.refresh(); flushPassedTriggers(); }, 50);
 
-      // Play immediately (loader is bypassed by Swup)
-      if (heroTl) heroTl.play();
-      if (caseHeroTl) caseHeroTl.play();
+      // Back/forward: show the page as it was left instead of replaying the
+      // hero intro. Forward visits still play it (loader is bypassed by Swup).
+      const isHistory = !!(visit && visit.history && visit.history.popstate);
+      [heroTl, caseHeroTl].forEach(tl => {
+        if (!tl) return;
+        if (isHistory || REDUCED_MOTION) tl.progress(1);
+        else tl.play();
+      });
     });
   }
 
@@ -113,9 +141,9 @@ function animateCounter(el, target, suffix = '') {
 
 // ─── LENIS SMOOTH SCROLL ───────────────────────────────
 const lenis = new Lenis({
-  duration: 1.3,
+  duration: REDUCED_MOTION ? 0 : 1.3,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
+  smoothWheel: !REDUCED_MOTION,
   smoothTouch: false,
 });
 
@@ -140,6 +168,30 @@ function flushPassedTriggers() {
     }
   });
 }
+
+// Reduced motion: build the page in its final state. Every reveal is jumped
+// to its end and its trigger removed, so no text is ever left hidden or
+// half-faded waiting for a scroll position.
+function settleForReducedMotion() {
+  if (!REDUCED_MOTION) return;
+  ScrollTrigger.getAll().forEach(st => {
+    if (st.animation) st.animation.progress(1);
+    st.kill();
+  });
+  [heroTl, caseHeroTl].forEach(tl => { if (tl) tl.progress(1); });
+}
+
+// Keyboard users can tab into a block whose reveal hasn't fired yet (focus
+// moves the page without the scroll events ScrollTrigger listens for).
+// Finish any pending reveal that contains the focused element.
+document.addEventListener('focusin', (e) => {
+  ScrollTrigger.getAll().forEach(st => {
+    const trig = st.trigger;
+    if (st.animation && trig && trig.contains && trig.contains(e.target) && st.animation.progress() < 1) {
+      st.animation.progress(1);
+    }
+  });
+});
 
 // Refresh ScrollTrigger once everything is loaded.
 // Two passes: immediate + delayed to catch case study pages where the first
@@ -215,7 +267,7 @@ heroTl
         '-=0.2'
       );
     // Subtle float after load
-    gsap.to(heroPreview, { y: -8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
+    if (!REDUCED_MOTION) gsap.to(heroPreview, { y: -8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
   }
 
   // Animate case-hero stats numbers counting up
@@ -230,14 +282,14 @@ heroTl
 }
 
 // Hero background parallax — subtle depth on scroll
-if (document.querySelector('.hero__bg')) {
+if (!REDUCED_MOTION && document.querySelector('.hero__bg')) {
   gsap.to('.hero__bg', {
     yPercent: 25,
     ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
 }
-if (document.querySelector('.case-hero__bg')) {
+if (!REDUCED_MOTION && document.querySelector('.case-hero__bg')) {
   gsap.to('.case-hero__bg', {
     yPercent: 18,
     ease: 'none',
@@ -423,12 +475,22 @@ gsap.utils.toArray('.ss-card').forEach((card, i) => {
 
 initQpDemo();
 
+// Reduced motion: jump every animation created above to its end state.
+settleForReducedMotion();
+
 } // <--- END initPage()
 
 // ─── NAV & SCROLL EFFECTS ────────────────────────────
 lenis.on('scroll', ({ scroll }) => {
   if (UI.nav) UI.nav.classList.toggle('scrolled', scroll > 60);
-  if (UI.backToTop) UI.backToTop.classList.toggle('visible', scroll > 400);
+  if (UI.backToTop) {
+    // Hide once the footer is on screen so the button never covers the
+    // footer's social links or the last lines of text.
+    const footer = document.querySelector('.footer');
+    const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
+    const footerInView = footerTop < window.innerHeight - 40;
+    UI.backToTop.classList.toggle('visible', scroll > 400 && !footerInView);
+  }
 
   const progressRing = document.getElementById('progressRingFill');
   if (progressRing) {
@@ -613,7 +675,10 @@ if (typeof IntersectionObserver !== 'undefined') {
         });
       }
     });
-  }, { rootMargin: '-20% 0px -70% 0px' });
+  // A thin band through the middle of the viewport: the section that owns
+  // the middle of the screen is the active one. The old band (20-30% from
+  // the top) lit the previous section while the next one filled the screen.
+  }, { rootMargin: '-45% 0px -50% 0px' });
 }
 
 
@@ -710,7 +775,9 @@ if (typeof Swup !== 'undefined') {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
       if (!href) return;
-      
+      // The skip link uses a native jump so focus moves into <main>.
+      if (anchor.classList.contains('skip-link')) return;
+
       const hashIndex = href.indexOf('#');
       if (hashIndex !== -1) {
         // Exclude external links immediately if target is _blank
@@ -786,18 +853,27 @@ async function initGitHubActivity() {
 
   if (!repoContainer) return;
 
+  // The unauthenticated GitHub API is rate-limited (403) for many visitors.
+  // When it fails, hide the stats and skeletons instead of showing "--".
+  function hideWidget() {
+    const stats = document.querySelector('.footer__github-stats');
+    if (stats) stats.hidden = true;
+    repoContainer.innerHTML = '<a class="github-fallback" href="https://github.com/' + GITHUB_USER + '" target="_blank" rel="noopener">See my repositories on GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>';
+    repoContainer.style.opacity = '1';
+  }
+
   try {
     // 1. Fetch Profile Stats
     const userRes = await fetch(`https://api.github.com/users/${GITHUB_USER}`);
-    if (userRes.ok) {
-      const userData = await userRes.json();
-      if (reposCountEl) reposCountEl.textContent = userData.public_repos;
-      if (followersCountEl) followersCountEl.textContent = userData.followers;
-    }
+    if (!userRes.ok) { hideWidget(); return; }
+    const userData = await userRes.json();
+    if (reposCountEl) reposCountEl.textContent = userData.public_repos;
+    if (followersCountEl) followersCountEl.textContent = userData.followers;
 
     // 2. Fetch Latest Repos (Sorting by 'pushed' to get latest activity)
     const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=3`);
-    if (reposRes.ok) {
+    if (!reposRes.ok) { hideWidget(); return; }
+    {
       const repos = await reposRes.json();
       repoContainer.style.opacity = '0';
       await new Promise(r => setTimeout(r, 180));
@@ -825,11 +901,7 @@ async function initGitHubActivity() {
       requestAnimationFrame(() => { repoContainer.style.opacity = '1'; });
     }
   } catch (err) {
-    console.error('GitHub API error:', err);
-    repoContainer.style.opacity = '0';
-    await new Promise(r => setTimeout(r, 180));
-    repoContainer.innerHTML = '<p style="font-size:0.75rem; color:var(--text-dim);">Activity feed temporarily unavailable.</p>';
-    repoContainer.style.opacity = '1';
+    hideWidget();
   }
 }
 
@@ -1101,3 +1173,7 @@ function initQpDemo() {
 // Call initialization immediately on the first hard-load
 initPage();
 initPage2();
+if (window.__loaderSkipped && !REDUCED_MOTION) {
+  if (heroTl) heroTl.play();
+  if (caseHeroTl) caseHeroTl.play();
+}

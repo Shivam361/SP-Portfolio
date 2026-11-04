@@ -20,9 +20,12 @@
   border-color: var(--white);
 }
 
-.btn--primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  /* Invert: solid white becomes an outline, so the change is unmistakable */
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
   transform: translateY(-1px);
 }
 
@@ -31,11 +34,21 @@
   color: var(--text-muted);
   border: 1px solid var(--border);
 }
-.btn--outline:hover {
-  border-color: rgba(255,255,255,0.25);
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  /* Flood: the outline fills white */
+  border-color: var(--white);
+  color: #080808;
+  background: var(--white);
   transform: translateY(-1px);
+}
+
+/* Plain .btn (no variant), e.g. "All projects" and "View on Steam" */
+.btn:not(.btn--primary):not(.btn--outline):not(.btn--nav):not(.btn--disabled):hover,
+.btn:not(.btn--primary):not(.btn--outline):not(.btn--nav):not(.btn--disabled):focus-visible {
+  border-color: var(--white);
+  color: #080808;
+  background: var(--white);
 }
 
 .btn--nav {
@@ -45,9 +58,11 @@
   font-size: 0.85rem;
   border-color: var(--white);
 }
-.btn--nav:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+.btn--nav:hover,
+.btn--nav:focus-visible {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
   transform: translateY(-1px);
 }
 

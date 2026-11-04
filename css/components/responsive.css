@@ -51,7 +51,16 @@
   .skills__grid { grid-template-columns: 1fr; }
   
   .projects__grid { grid-template-columns: 1fr; }
-  .project-card--featured { grid-column: span 1; grid-template-columns: 1fr; }
+  /* The desktop bento spans (6/7/5 columns) must be reset here, or the
+     one-column grid grows implicit columns and squeezes cards into strips. */
+  .projects__grid > .project-card { grid-column: 1 / -1; }
+  .project-card.project-card--featured,
+  .project-card:nth-child(9).project-card--featured { grid-template-columns: 1fr; }
+  .project-card:nth-child(9) .project-card__media,
+  .project-card:nth-child(9) .project-card__body { order: 0; }
+  .project-card--featured .project-card__media,
+  .project-card:nth-child(6) .project-card__media { min-height: 220px; }
+  .project-card__title { overflow-wrap: anywhere; }
   
   .education__grid { grid-template-columns: 1fr; }
   
