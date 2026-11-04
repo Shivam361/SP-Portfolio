@@ -10,6 +10,7 @@
   <meta property="og:title" content="Professional Resume | Shivam Parab — Software Engineer">
   <meta property="og:description" content="Detailed professional background, technical skills, and academic history of Shivam Parab, MSc Software Engineer.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/resume.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/resume.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary">
   
@@ -288,7 +289,7 @@
     }
 
     .print-btn {
-      background: var(--accent);
+      background: #4b5a68; /* white text at 7:1; the old accent was 3.5:1 */
       color: white;
       border: none;
       padding: 10px 20px;
@@ -300,7 +301,10 @@
       transition: transform 0.2s;
     }
 
-    .print-btn:hover {
+    .print-btn:hover,
+    .print-btn:focus-visible {
+      background: #ffffff;
+      color: #080808;
       transform: translateY(-2px);
     }
 
@@ -321,7 +325,16 @@
       transition: background 0.2s;
     }
 
-    .back-btn:hover { background: rgba(255,255,255,0.1); }
+    .back-btn:hover,
+    .back-btn:focus-visible { background: #ffffff; color: #080808; border-color: #ffffff; }
+
+    .resume:focus { outline: none; }
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 1000;
+      padding: 10px 18px; background: #fff; color: #080808; font-weight: 700;
+      border-radius: 6px; text-decoration: none; transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     /* ── PRINT ── */
     @media print {
@@ -363,6 +376,8 @@
     }
 
     @media (max-width: 700px) {
+      /* Buttons sit in the page flow on phones so they never cover the card */
+      .print-btn-group { position: static; justify-content: flex-end; padding: 16px 16px 0; }
       .resume { padding: 28px 24px; }
       .r-header { flex-direction: column; gap: 16px; }
       .r-header__contact { text-align: left; }
@@ -372,13 +387,14 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#resume-main">Skip to content</a>
 
   <div class="print-btn-group">
     <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Portfolio</a>
     <button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
   </div>
 
-  <div class="resume">
+  <main class="resume" id="resume-main" tabindex="-1">
 
     <!-- HEADER -->
     <header class="r-header">
@@ -389,9 +405,9 @@
       </div>
       <div class="r-header__contact">
         <span><i class="fas fa-envelope"></i><a href="mailto:parabshivam@gmail.com">parabshivam@gmail.com</a></span>
-        <span><i class="fab fa-linkedin"></i><a href="https://linkedin.com/in/shivam-parab-3b747b150/" target="_blank">linkedin.com/in/shivam-parab</a></span>
-        <span><i class="fab fa-github"></i><a href="https://github.com/Shivam361" target="_blank">github.com/Shivam361</a></span>
-        <span><i class="fas fa-globe"></i><a href="https://sp-portfolio-nine.vercel.app/" target="_blank">sp-portfolio-nine.vercel.app</a></span>
+        <span><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener">linkedin.com/in/shivam-parab-sp</a></span>
+        <span><i class="fab fa-github"></i><a href="https://github.com/Shivam361" target="_blank" rel="noopener">github.com/Shivam361</a></span>
+        <span><i class="fas fa-globe"></i><a href="https://sp-portfolio-nine.vercel.app/" target="_blank" rel="noopener">sp-portfolio-nine.vercel.app</a></span>
       </div>
     </header>
 
@@ -399,7 +415,7 @@
     <div class="r-section">
       <h2 class="r-section__title">Professional Summary</h2>
       <p class="r-summary">
-        Results-driven Software Engineer with an MSc in Software Engineering and 4+ years of professional experience spanning full-stack development, backend systems, and interactive application development. Proven expertise in designing secure, scalable applications using C#, .NET, SQL, JavaScript, and Python. Strong track record in clean architecture, automated testing (Selenium, Jest, k6), CI/CD practices, and Agile/Scrum delivery. Adept at translating complex requirements into production-ready software while mentoring teams and leading technical workshops.
+        Software Engineer with an MSc in Software Engineering and 4+ years of professional experience spanning full-stack development, backend systems, and interactive application development. Proven expertise in designing secure, scalable applications using C#, .NET, SQL, JavaScript, and Python. Strong track record in clean architecture, automated testing (Selenium, Jest, k6), CI/CD practices, and Agile/Scrum delivery. Adept at translating complex requirements into production-ready software while mentoring teams and leading technical workshops.
       </p>
     </div>
 
@@ -430,8 +446,8 @@
 
       <div class="r-exp">
         <div class="r-exp__header">
-          <span class="r-exp__role">Module Leader — BA Games Development</span>
-          <span class="r-exp__date">Nov 2024 – Sep 2025</span>
+          <span class="r-exp__role">Module Leader, BSc Games Development</span>
+          <span class="r-exp__date">Nov 2024 – Oct 2025</span>
         </div>
         <p class="r-exp__company">dBs Institute Manchester (Accredited by Falmouth University)</p>
         <ul class="r-exp__bullets">
@@ -447,12 +463,12 @@
 
       <div class="r-exp">
         <div class="r-exp__header">
-          <span class="r-exp__role">Lecturer — Games & Interactive Media</span>
+          <span class="r-exp__role">Lecturer, Games & Interactive Media</span>
           <span class="r-exp__date">Sep 2023 – Aug 2024</span>
         </div>
         <p class="r-exp__company">Stafford College – NSCG</p>
         <ul class="r-exp__bullets">
-          <li>Developed and delivered a comprehensive Level 3 curriculum integrating Unity, Maya, and industry-standard development pipelines — contributing to a <strong>Grade 1 Ofsted review</strong>.</li>
+          <li>Developed and delivered a comprehensive Level 3 curriculum integrating Unity, Maya, and industry-standard development pipelines, contributing to a <strong>Grade 1 Ofsted review</strong>.</li>
           <li>Managed technical logistics and event coordination for Global Game Jam 2024, guiding cross-functional teams of 40+ participants through rapid prototyping sprints.</li>
           <li>Modernised assessment frameworks to align with current industry standards, integrating Agile workflows and collaborative development tools.</li>
         </ul>
@@ -466,7 +482,7 @@
           <span class="r-exp__role">Junior Game Developer (Internship)</span>
           <span class="r-exp__date">Jul 2023</span>
         </div>
-        <p class="r-exp__company">Infinity27 Studio — Skills Bootcamp</p>
+        <p class="r-exp__company">Infinity27 Studio, Skills Bootcamp</p>
         <ul class="r-exp__bullets">
           <li>Prototyped a 'Leech Blade' spell for <em>Samsara</em>, a game live on Steam, in Unreal Engine 5 (C++ / Blueprint scripting) during a 1-month skills bootcamp.</li>
           <li>Operated within a professional Agile/Scrum workflow with daily standups, sprint planning, and retrospectives.</li>
@@ -480,7 +496,7 @@
 
       <div class="r-exp">
         <div class="r-exp__header">
-          <span class="r-exp__role">Finance Officer — Video Games Union</span>
+          <span class="r-exp__role">Finance Officer, Video Games Union</span>
           <span class="r-exp__date">Sep 2020 – Sep 2022</span>
         </div>
         <p class="r-exp__company">Staffordshire University Student Union</p>
@@ -521,12 +537,12 @@
 
       <div class="r-project">
         <div class="r-project__header">
-          <span class="r-project__title">DevQuest — Adaptive Gamification (MSc Dissertation)</span>
+          <span class="r-project__title">DevQuest: Adaptive Hints in a Logic Game (MSc Dissertation)</span>
           <span class="r-project__stack">Unity · ML-Agents · Python · C#</span>
         </div>
         <ul class="r-exp__bullets">
-          <li>Researched and developed an adaptive difficulty scaling system using Reinforcement Learning (ML-Agents) to dynamically adjust gameplay based on real-time player performance telemetry.</li>
-          <li>Implemented Observer patterns for data collection and Python-based analysis pipelines for metrics visualisation.</li>
+          <li>Built a Unity serious game that teaches boolean logic over 3 levels, with an A/B split comparing fixed hints against hints chosen by a Unity ML-Agents agent from retries, time and level.</li>
+          <li>Added per-attempt JSON logging, a pre/post quiz and a data-withdrawal control; after submission, found and fixed hint spam, a wrong-answer bug and a load crash by driving the live Unity Editor.</li>
         </ul>
       </div>
     </div>
@@ -560,7 +576,7 @@
       <span>References available upon request</span>
     </div>
 
-  </div>
+  </main>
 
 </body>
 </html>

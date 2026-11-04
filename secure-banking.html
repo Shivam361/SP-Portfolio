@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Secure Banking Authentication System | Shivam Parab</title>
-  <meta name="description" content="Case study: .NET MAUI banking authentication prototype with OTP MFA, rule-based fraud detection, clean architecture, and services for auth and fraud monitoring — by Shivam Parab." />
+  <meta name="description" content="Case study: a .NET MAUI banking authentication prototype with OTP multi-factor authentication, rule-based fraud detection and clean architecture." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Secure Banking Authentication System Case Study | Shivam Parab">
   <meta property="og:description" content="Deep dive into a .NET MAUI security prototype featuring MFA, fraud detection, and clean architecture.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/secure-banking.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/secure-banking.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Secure Banking Authentication System Case Study | Shivam Parab">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -66,7 +68,7 @@
       <p class="case-hero__lead">
         A <strong>.NET MAUI</strong> application that simulates how digital banking products combine
         <strong>multi-factor authentication</strong>, <strong>password hashing</strong>, and
-        <strong>rule-based fraud detection</strong>—built with a service-oriented layout and clean separation of concerns.
+        <strong>rule-based fraud detection</strong>, built with a service-oriented layout and clean separation of concerns.
       </p>
       <div class="case-hero__actions">
         <a href="https://github.com/Shivam361/secure-banking-authentication-system" target="_blank" rel="noopener" class="btn btn--primary">
@@ -96,8 +98,8 @@
       <div class="case-prose">
         <p>
           As banking moves online, protecting accounts from takeover and fraud is non-negotiable. This project is a
-          <strong>deliberately scoped prototype</strong> (not production software) that demonstrates how layered controls—
-          credentials, second factor, monitoring, and logging—fit together in a maintainable codebase.
+          <strong>deliberately scoped prototype</strong> (not production software) that demonstrates how layered controls
+          (credentials, second factor, monitoring and logging) fit together in a maintainable codebase.
         </p>
         <p>
           The solution emphasises <strong>readable architecture</strong>: UI in MAUI, orchestration and rules in dedicated
@@ -120,7 +122,7 @@
           <ul>
             <li>User registration and login</li>
             <li>OTP-based multi-factor authentication</li>
-            <li>Password hashing—no plain-text storage</li>
+            <li>Password hashing, no plain-text storage</li>
             <li>Input validation and structured error handling</li>
           </ul>
         </div>
@@ -152,10 +154,10 @@
       <div class="case-panel">
         <h3 class="case-panel__title"><i class="fas fa-layer-group"></i> Key components</h3>
         <ul>
-          <li><strong>AuthService</strong> — authentication flow, credential verification, and OTP generation/validation.</li>
-          <li><strong>FraudDetectionService</strong> — evaluates logins and transactions against configurable rules.</li>
-          <li><strong>Data &amp; persistence</strong> — database scripts and models aligned with the documented ERD.</li>
-          <li><strong>Documentation folder</strong> — UML (use case, sequence), ERD, security notes, and engineering rationale.</li>
+          <li><strong>AuthService:</strong> authentication flow, credential verification, and OTP generation/validation.</li>
+          <li><strong>FraudDetectionService:</strong> evaluates logins and transactions against configurable rules.</li>
+          <li><strong>Data &amp; persistence:</strong> database scripts and models aligned with the documented ERD.</li>
+          <li><strong>Documentation folder:</strong> UML (use case, sequence), ERD, security notes, and engineering rationale.</li>
         </ul>
       </div>
     </div>
@@ -192,7 +194,7 @@
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-user-secret"></i> Fraud rules</h3>
-          <p>Rules cover unfamiliar locations, repeated failures, and suspicious transaction shapes—mirroring how policy engines often start before ML is introduced.</p>
+          <p>Rules cover unfamiliar locations, repeated failures, and suspicious transaction shapes, mirroring how policy engines often start before ML is introduced.</p>
         </div>
       </div>
     </div>
@@ -280,7 +282,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -297,7 +299,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -316,8 +318,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

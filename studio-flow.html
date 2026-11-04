@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studio Flow — Design Studio Operations Platform | Shivam Parab</title>
-  <meta name="description" content="Case study: Studio Flow — a multi-tenant SaaS platform automating graphic design studio workflows from client intake to delivery, built with Next.js, TypeScript, PostgreSQL, Redis, and BullMQ." />
+  <meta name="description" content="Case study: Studio Flow, a multi-tenant SaaS that automates graphic design studio workflows from intake to delivery. Next.js, TypeScript, PostgreSQL, Redis." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Studio Flow — Design Studio Operations Platform | Shivam Parab">
   <meta property="og:description" content="Deep dive into a full-stack multi-tenant SaaS with distributed background jobs, role-based dashboards, and a token-based client review portal.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/studio-flow.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/studio-flow.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Studio Flow — Design Studio Operations Platform | Shivam Parab">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -64,7 +66,7 @@
       </div>
       <h1 class="case-hero__title">Studio <span class="accent">Flow</span></h1>
       <p class="case-hero__lead">
-        A <strong>multi-tenant SaaS platform</strong> that automates graphic design studio operations end-to-end — from
+        A <strong>multi-tenant SaaS platform</strong> that automates graphic design studio operations end-to-end, from
         <strong>client intake and task assignment</strong> through revision cycles to final delivery. Built with
         <strong>Next.js 14</strong>, <strong>TypeScript</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>,
         and a <strong>distributed BullMQ job system</strong>.
@@ -98,7 +100,7 @@
       </div>
       <div class="case-prose">
         <p>
-          Graphic design studios run on shared drives, email threads, and WhatsApp groups — a setup that works until it
+          Graphic design studios run on shared drives, email threads, and WhatsApp groups, a setup that works until it
           doesn't. Missed briefs, unclear revision rounds, and no audit trail create friction that scales poorly as a studio grows.
           <strong>Studio Flow</strong> addresses this with a structured, multi-tenant operations platform akin to
           <strong>Jira or Perforce</strong> but purpose-built for creative workflows.
@@ -107,7 +109,7 @@
           The platform handles the <strong>full project lifecycle</strong>: automated brief intake via IMAP email ingestion,
           Kanban-style task management, formal revision cycles with client sign-off, LAN-based asset handling with OneDrive cloud
           mirroring, multi-channel notifications (email &amp; WhatsApp), and a comprehensive analytics layer for studio profitability
-          and designer performance. <strong>Each studio is a fully isolated tenant</strong> — separate data, subdomain routing,
+          and designer performance. <strong>Each studio is a fully isolated tenant:</strong> separate data, subdomain routing,
           and encrypted credential storage.
         </p>
       </div>
@@ -125,23 +127,23 @@
           <h3 class="case-panel__title"><i class="fas fa-user-cog"></i> Admin</h3>
           <ul>
             <li>User management with role assignment (Admin, Manager, Designer, Client)</li>
-            <li>Brief templates — reusable library for different deliverable types</li>
+            <li>Brief templates: reusable library for different deliverable types</li>
             <li>LAN folder configuration (incoming / completed / archive paths)</li>
             <li>IMAP / SMTP / Twilio credentials setup (AES-256-GCM encrypted at rest)</li>
-            <li>Real-time health monitoring — web, workers, email watcher, LAN watcher</li>
-            <li>Security audit log — all actions with IP, timestamp, and user context</li>
+            <li>Real-time health monitoring: web, workers, email watcher, LAN watcher</li>
+            <li>Security audit log: all actions with IP, timestamp, and user context</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-tasks"></i> Studio Manager</h3>
           <ul>
-            <li>Kanban pipeline view — drag projects through Brief → Assigned → In Progress → Review → Delivered</li>
+            <li>Kanban pipeline view: drag projects through Brief → Assigned → In Progress → Review → Delivered</li>
             <li>Blueprint-based project creation with pre-populated task lists</li>
             <li>Team workload management and deadline estimation</li>
             <li>One-click revision round spawning with automated task creation</li>
             <li>Token-gated client approval workflow with digital sign-off</li>
-            <li>OneDrive cloud sync — automatically mirrors completed deliverables via Microsoft Graph API</li>
-            <li>Performance analytics — on-time rates, revision cycles, profitability metrics</li>
+            <li>OneDrive cloud sync: automatically mirrors completed deliverables via Microsoft Graph API</li>
+            <li>Performance analytics: on-time rates, revision cycles, profitability metrics</li>
           </ul>
         </div>
       </div>
@@ -152,14 +154,14 @@
             <li>Task dashboard with assigned work, deadlines, and revision context</li>
             <li>Full revision history and feedback per deliverable</li>
             <li>Asset upload via web interface (Images, Video, Documents, Source Files, etc.)</li>
-            <li>Personal performance stats — on-time rate, average revision rounds, hours per deliverable type</li>
+            <li>Personal performance stats: on-time rate, average revision rounds, hours per deliverable type</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-user-tie"></i> Client</h3>
           <ul>
-            <li>Time-limited token portal — no account required</li>
-            <li>Rich review interface — project brief, deliverables, and full revision history</li>
+            <li>Time-limited token portal: no account required</li>
+            <li>Rich review interface: project brief, deliverables, and full revision history</li>
             <li>Pixel-level visual annotation on submitted assets</li>
             <li>Formal digital sign-off for B2B compliance and audit trail</li>
           </ul>
@@ -179,7 +181,7 @@
           Tenant isolation is enforced end-to-end. Middleware extracts the studio from the <code>Host</code> header on
           every request, resolves the tenant from a <strong>Redis-cached studio lookup</strong>, and injects it into
           the request context. Every database query goes through a <strong>repository pattern layer</strong> that
-          mandates a <code>studioId</code> scope — making cross-tenant data leakage structurally impossible rather than
+          mandates a <code>studioId</code> scope, making cross-tenant data leakage structurally impossible rather than
           a runtime concern.
         </p>
       </div>
@@ -187,19 +189,19 @@
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-server"></i> Runtime processes</h3>
           <ul>
-            <li><strong>Web server</strong> — Next.js App Router with RSC + client components, serving all dashboards and APIs</li>
-            <li><strong>BullMQ workers</strong> — 8 independent queues running as a separate Node.js process</li>
-            <li><strong>IMAP watcher</strong> — polls the studio inbox, parses incoming emails into project briefs</li>
-            <li><strong>LAN watcher</strong> — chokidar monitors the shared drive; attaches completed files to tasks automatically</li>
+            <li><strong>Web server:</strong> Next.js App Router with RSC + client components, serving all dashboards and APIs</li>
+            <li><strong>BullMQ workers:</strong> 8 independent queues running as a separate Node.js process</li>
+            <li><strong>IMAP watcher:</strong> polls the studio inbox, parses incoming emails into project briefs</li>
+            <li><strong>LAN watcher:</strong> chokidar monitors the shared drive; attaches completed files to tasks automatically</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-database"></i> Data layer</h3>
           <ul>
-            <li><strong>PostgreSQL</strong> with Prisma 7 ORM — 20+ models, soft deletes throughout</li>
-            <li><strong>Repository pattern</strong> — strict data-access abstraction across all 50+ API endpoints</li>
-            <li><strong>BlueprintTask model</strong> — first-class Prisma entity that spawns task records on project creation</li>
-            <li><strong>StudioSettings</strong> — per-tenant encrypted SMTP / IMAP / Twilio credentials using AES-256-GCM</li>
+            <li><strong>PostgreSQL</strong> with Prisma 7 ORM: 20+ models, soft deletes throughout</li>
+            <li><strong>Repository pattern:</strong> strict data-access abstraction across all 50+ API endpoints</li>
+            <li><strong>BlueprintTask model:</strong> first-class Prisma entity that spawns task records on project creation</li>
+            <li><strong>StudioSettings:</strong> per-tenant encrypted SMTP / IMAP / Twilio credentials using AES-256-GCM</li>
           </ul>
         </div>
       </div>
@@ -216,19 +218,19 @@
         <p>
           All heavy or time-sensitive operations are offloaded to a <strong>BullMQ queue system backed by Redis</strong>.
           Failed jobs are retried up to three times with exponential back-off; after exhausting retries they land in a
-          <strong>Dead Letter Queue</strong> and trigger an email alert to the studio admin — ensuring no notification
+          <strong>Dead Letter Queue</strong> and trigger an email alert to the studio admin, ensuring no notification
           or sync operation silently disappears.
         </p>
       </div>
       <div class="case-panel">
         <h3 class="case-panel__title"><i class="fas fa-cogs"></i> Queue inventory</h3>
         <ul>
-          <li><strong>Notification queue</strong> — dispatches email and WhatsApp messages for 14+ event types (brief submitted, task assigned, revision requested, approval received, deadline approaching, etc.)</li>
-          <li><strong>Performance queue</strong> — recalculates designer stats (on-time rate, revision cycles, hours per type) after each task state change</li>
-          <li><strong>OneDrive queue</strong> — uploads completed deliverables to the studio's OneDrive App Folder via Microsoft Graph API</li>
-          <li><strong>Asset processing queue</strong> — generates Sharp image thumbnails and proxy files for in-browser preview</li>
-          <li><strong>Token rotation queue</strong> — expires and regenerates time-limited client portal access tokens</li>
-          <li><strong>DLQ alert queue</strong> — fires email to admin when any job exhausts its retry budget</li>
+          <li><strong>Notification queue:</strong> dispatches email and WhatsApp messages for 14+ event types (brief submitted, task assigned, revision requested, approval received, deadline approaching, etc.)</li>
+          <li><strong>Performance queue:</strong> recalculates designer stats (on-time rate, revision cycles, hours per type) after each task state change</li>
+          <li><strong>OneDrive queue:</strong> uploads completed deliverables to the studio's OneDrive App Folder via Microsoft Graph API</li>
+          <li><strong>Asset processing queue:</strong> generates Sharp image thumbnails and proxy files for in-browser preview</li>
+          <li><strong>Token rotation queue:</strong> expires and regenerates time-limited client portal access tokens</li>
+          <li><strong>DLQ alert queue:</strong> fires email to admin when any job exhausts its retry budget</li>
         </ul>
       </div>
     </div>
@@ -275,7 +277,7 @@
             </tr>
             <tr>
               <td>Testing</td>
-              <td>Vitest 4 (unit + integration), @testing-library/react, Supertest (API testing) — 27/27 passing</td>
+              <td>Vitest 4 (unit + integration), @testing-library/react, Supertest (API testing); 27/27 passing</td>
             </tr>
             <tr>
               <td>Deployment</td>
@@ -298,16 +300,16 @@
           <h3 class="case-panel__title"><i class="fas fa-shield-alt"></i> Security hardening</h3>
           <ul>
             <li>AES-256-GCM encryption for all per-tenant credentials stored in <code>StudioSettings</code></li>
-            <li>RBAC enforced at the middleware layer — role matrix covers 5 roles across all pages and API routes</li>
+            <li>RBAC enforced at the middleware layer: role matrix covers 5 roles across all pages and API routes</li>
             <li>Two-step confirmation for destructive operations (revision spawning, project closure)</li>
-            <li>Full security audit log — every user action recorded with IP, timestamp, and actor context</li>
+            <li>Full security audit log: every user action recorded with IP, timestamp, and actor context</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-check-double"></i> Testing &amp; CI</h3>
           <ul>
             <li><strong>27/27</strong> integration tests passing across 7 critical test suites</li>
-            <li>Zero TypeScript errors — strict mode, <code>tsc --noEmit</code> passes cleanly</li>
+            <li>Zero TypeScript errors: strict mode, <code>tsc --noEmit</code> passes cleanly</li>
             <li>API-level tests via Supertest covering tenant isolation and auth flows</li>
             <li>Docker multi-stage build validated on Coolify; <code>/api/_ready</code> health endpoint for orchestrator probes</li>
           </ul>
@@ -317,7 +319,7 @@
   </section>
 
   <div class="case-cta-bar">
-    <p>Explore the full implementation — multi-tenant architecture, background job system, and client portal — in the public repository.</p>
+    <p>The multi-tenant architecture, background job system and client portal are all in the public repository.</p>
     <div class="case-cta-bar__actions">
       <a href="https://github.com/Shivam361/Graphic-Design-Studio-Automation-Tool" target="_blank" rel="noopener" class="btn btn--primary">
         <i class="fab fa-github"></i> Open repository
@@ -335,7 +337,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -352,7 +354,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -371,8 +373,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

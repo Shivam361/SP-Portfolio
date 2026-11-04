@@ -84,11 +84,11 @@ Results-driven Software Engineer with an MSc in Software Engineering and 4+ year
 - Configured **Webpack** build pipeline with SASS compilation, code splitting, and environment-based configuration management.
 - **Tech:** JavaScript (ES6+), Firebase (Auth, Firestore, Cloud Functions), Webpack, Selenium, Jest, k6, HTML/CSS/SASS.
 
-### DevQuest: Adaptive Gamification | MSc Dissertation — Unity, ML-Agents, Python
+### DevQuest: Adaptive Hints in a Logic Game | MSc Dissertation (Unity, ML-Agents, C#)
 
-- Researched and developed an adaptive difficulty scaling system using **Reinforcement Learning (ML-Agents)** to dynamically adjust gameplay parameters based on real-time player performance telemetry.
-- Implemented Observer patterns for data collection and Python-based analysis pipelines for performance metrics visualisation.
-- **Tech:** Unity (C#), ML-Agents (PyTorch), Python, Data Analysis.
+- Built a Unity serious game that teaches boolean logic over 3 levels, with an A/B split comparing fixed hints against hints chosen by a Unity ML-Agents agent from retries, time and level.
+- Added per-attempt JSON logging, a pre/post quiz and a data-withdrawal control; after submission, found and fixed hint spam, a wrong-answer bug and a load crash by driving the live Unity Editor.
+- **Tech:** Unity 6 (C#), Unity ML-Agents, Git.
 
 ### Portfolio Website (SPA) | JavaScript, HTML/CSS, WebGL
 

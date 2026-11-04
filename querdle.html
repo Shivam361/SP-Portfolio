@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Querdle — Live Wordle for Twitch Streams | Shivam Parab</title>
-  <meta name="description" content="Case study: Querdle — a live word-guessing game platform wired into Twitch chat. Chatters type !guess, the board plays on stream in real time, and player stats build automatically with no sign-up required." />
+  <meta name="description" content="Case study: Querdle, a live word game played through Twitch chat. Chatters type !guess, the board updates on stream, and stats build with no sign-up." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Querdle — Live Wordle for Twitch Streams | Shivam Parab">
   <meta property="og:description" content="Deep dive into a two-service architecture (Next.js on Vercel + persistent IRC worker on Fly.io), Supabase Realtime sync, and an answer word that never touches the client.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/querdle.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/querdle.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Querdle — Live Wordle for Twitch Streams | Shivam Parab">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,9 +51,9 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
-  <!-- ─── QUERDLE PAGE STYLES — inside #swup so Swup injects them on SPA nav ── -->
+  <!-- ─── QUERDLE PAGE STYLES, inside #swup so Swup injects them on SPA nav ── -->
   <style>
     /* ─── QUERDLE PREVIEW SHOWCASE ────────────────────────── */
     .qp-mock {
@@ -536,7 +538,7 @@
       </div>
       <h1 class="case-hero__title">Quer<span class="accent">dle</span></h1>
       <p class="case-hero__lead">
-        A <strong>live word-guessing game platform</strong> wired directly into Twitch chat — chatters type
+        A <strong>live word-guessing game platform</strong> wired directly into Twitch chat: chatters type
         <code>!guess</code>, the board plays on stream in real time, and player stats build automatically with
         <strong>no sign-up required</strong>. The IRC constraint that breaks serverless led to the defining
         architectural decision: two separate services, one architecture.
@@ -550,7 +552,7 @@
         </a>
       </div>
       <p class="case-hero__repo-note">
-        <i class="fas fa-lock"></i> Private repo — code samples on request
+        <i class="fas fa-lock"></i> Private repo; code samples on request
       </p>
       <div class="case-hero__stats">
         <div class="case-hero__stat">
@@ -593,7 +595,7 @@
             <span class="case-hero__preview-live-dot"></span>LIVE
           </div>
         </div>
-        <img src="img/querdle/landing.png" alt="Querdle landing page — active word-guessing game session on Twitch stream" class="case-hero__preview-img" loading="eager" />
+        <img src="img/querdle/landing.png" alt="Querdle landing page, active word-guessing game session on Twitch stream" class="case-hero__preview-img" width="1400" height="860" loading="eager" />
       </div>
     </div>
   </header>
@@ -608,12 +610,12 @@
         <p>
           Twitch streamers run interactive games with their chat, but no off-the-shelf word-guessing game integrates
           directly with Twitch IRC. The gap: a structured game engine, a streamer dashboard, and persistent player
-          identity — all wired through Twitch's chat protocol without requiring chatters to sign up anywhere.
+          identity, all wired through Twitch's chat protocol without requiring chatters to sign up anywhere.
         </p>
         <p>
           <strong>Querdle</strong> fills that gap. Streamers start a session from their dashboard; chatters join and
           guess by typing commands in Twitch chat; the board overlay updates live on the stream. Player profiles and
-          stats build automatically across every channel they play — no accounts, no friction. Real streamers run
+          stats build automatically across every channel they play, with no accounts. Real streamers run
           sessions with their communities at
           <a href="https://querdle.vercel.app" target="_blank" rel="noopener">querdle.vercel.app</a>.
         </p>
@@ -636,7 +638,7 @@
           <span class="qp-chrome__live"><span class="qp-chrome__live-dot"></span>Live</span>
         </div>
 
-        <!-- Board + Right Panel (queue + chat) — populated by JS -->
+        <!-- Board + Right Panel (queue + chat), populated by JS -->
         <div class="qp-layout qp-layout--chat">
           <div class="qp-board-col">
             <span class="qp-mode-tag">Suggestion Mode · Session #47</span>
@@ -661,7 +663,7 @@
           </div>
         </div>
 
-        <!-- Keyboard — populated by JS -->
+        <!-- Keyboard, populated by JS -->
         <div class="qp-keyboard" id="qp-keyboard"></div>
 
         <div class="qp-win-banner" id="qp-win-banner">🟩 nachtfalter_ solved it in 3 guesses!</div>
@@ -679,11 +681,11 @@
       </div>
 
       <div class="ss-gallery">
-        <!-- Landing page — large card spanning 2 rows -->
+        <!-- Landing page, large card spanning 2 rows -->
         <div class="ss-card ss-card--main">
           <img src="img/querdle/landing.png"
-               alt="Querdle landing page — hero, HOW IT WORKS cards, example game board with SMOKE/UPPER guesses, live Twitch chat feed"
-               class="ss-card__img"
+               alt="Querdle landing page, hero, HOW IT WORKS cards, example game board with SMOKE/UPPER guesses, live Twitch chat feed"
+               class="ss-card__img" width="1400" height="860"
                loading="lazy">
           <div class="ss-card__label">
             <i class="fas fa-home"></i>
@@ -695,7 +697,7 @@
         <div class="ss-card">
           <img src="img/querdle/leaderboard.png"
                alt="Global Leaderboard showing top chatters ranked by wins, plays, best streak and average guesses with achievement badges"
-               class="ss-card__img ss-card__img--leaderboard"
+               class="ss-card__img ss-card__img--leaderboard" width="1400" height="860"
                loading="lazy">
           <div class="ss-card__label">
             <i class="fas fa-trophy"></i>
@@ -707,7 +709,7 @@
         <div class="ss-card">
           <img src="img/querdle/profile.png"
                alt="Chatter profile page showing solve count, best streak, avg guesses, suggestion win percentage, guess distribution chart and achievements"
-               class="ss-card__img ss-card__img--profile"
+               class="ss-card__img ss-card__img--profile" width="1400" height="860"
                loading="lazy">
           <div class="ss-card__label">
             <i class="fas fa-user"></i>
@@ -733,14 +735,14 @@
             <li>Streamer reviews and accepts or skips from the dashboard</li>
             <li>Accepted guess scores on the board; queue advances automatically</li>
             <li>Session ends on a win or after six board rows are filled</li>
-            <li>Session-wide accepted-guess count used for board-row limit — not per-player count</li>
+            <li>Session-wide accepted-guess count used for board-row limit: not per-player count</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-bolt"></i> Chaos Mode</h3>
           <ul>
             <li>Any chatter can guess at any time with <code>!guess</code></li>
-            <li>First chatter to solve wins — no queue, no streamer approval</li>
+            <li>First chatter to solve wins: no queue, no streamer approval</li>
             <li>On a win, a 5-second countdown fires and a new session starts automatically</li>
             <li>Streamer never has to click between rounds</li>
             <li>Mode can be toggled mid-session from the dashboard</li>
@@ -759,7 +761,7 @@
       </div>
       <div class="case-prose">
         <p>
-          Identity is the Twitch username. No registration, no email, no password — a chatter's profile is created
+          Identity is the Twitch username. No registration, no email, no password: a chatter's profile is created
           automatically on their first interaction. Stats accumulate silently across every channel they play in.
         </p>
       </div>
@@ -779,7 +781,7 @@
           <ul>
             <li>18 achievements with unlock state, requirements, and progress bars</li>
             <li>Titles earned ("Wordsmith", "Clutch King", "Legend") displayed next to guesses on stream</li>
-            <li>Achievement progress tracks across channels — a win anywhere counts</li>
+            <li>Achievement progress tracks across channels: a win anywhere counts</li>
           </ul>
         </div>
       </div>
@@ -802,15 +804,15 @@
         <h3 class="case-panel__title"><i class="fas fa-tv"></i> Browser sources</h3>
         <ul>
           <li>
-            <strong>Board overlay</strong> (<code>/play/overlay/[username]</code>) — transparent background, Wordle
+            <strong>Board overlay</strong> (<code>/play/overlay/[username]</code>): transparent background, Wordle
             tiles only; added as an OBS Browser Source with "Allow transparency" enabled
           </li>
           <li>
-            <strong>Keyboard overlay</strong> (<code>/play/overlay/[username]/keyboard</code>) — live letter-colour
+            <strong>Keyboard overlay</strong> (<code>/play/overlay/[username]/keyboard</code>): live letter-colour
             hints on a separate OBS layer; shows which letters are correct/present/absent at a glance
           </li>
           <li>
-            <strong>Screenshare view</strong> — fullscreen branded mode for streamers who prefer to share the play
+            <strong>Screenshare view:</strong> fullscreen branded mode for streamers who prefer to share the play
             page directly instead of compositing in OBS; word queue panel is automatically hidden in this mode
           </li>
         </ul>
@@ -826,8 +828,7 @@
       </div>
       <div class="case-prose">
         <p>
-          Twitch IRC requires a <strong>persistent WebSocket connection</strong>. Next.js on Vercel is serverless —
-          no shared memory, requests spawn in isolation. These two constraints are incompatible. The solution is a
+          Twitch IRC requires a <strong>persistent WebSocket connection</strong>. Next.js on Vercel is serverless:           no shared memory, requests spawn in isolation. These two constraints are incompatible. The solution is a
           clean split: the Next.js app handles everything HTTP (dashboard, overlays, API routes, auth), while a
           separate <strong>long-running Node.js service on Fly.io</strong> owns the IRC connection and all game
           command logic.
@@ -837,7 +838,7 @@
           <code>POST /connect</code>, <code>/send</code>, and <code>/disconnect</code> to the worker, each signed
           with a shared <code>WORKER_SECRET</code> and a 30-second timestamp window to prevent replay attacks.
           The worker writes game events directly to Supabase; all clients (play page, board overlay, keyboard
-          overlay) receive updates via <strong>Supabase Realtime</strong> (<code>postgres_changes</code>) — push,
+          overlay) receive updates via <strong>Supabase Realtime</strong> (<code>postgres_changes</code>): push,
           not poll.
         </p>
       </div>
@@ -845,17 +846,17 @@
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-server"></i> Services</h3>
           <ul>
-            <li><strong>Next.js (Vercel)</strong> — App Router, dashboard, overlays, Twitch OAuth, all API routes</li>
-            <li><strong>IRC worker (Fly.io)</strong> — Fastify 5 + <code>ws</code>, owns Twitch WebSocket, parses IRC, runs game logic</li>
-            <li><strong>Supabase</strong> — PostgreSQL for state; Realtime channel for push updates to all clients</li>
+            <li><strong>Next.js (Vercel):</strong> App Router, dashboard, overlays, Twitch OAuth, all API routes</li>
+            <li><strong>IRC worker (Fly.io):</strong> Fastify 5 + <code>ws</code>, owns Twitch WebSocket, parses IRC, runs game logic</li>
+            <li><strong>Supabase:</strong> PostgreSQL for state; Realtime channel for push updates to all clients</li>
           </ul>
         </div>
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-shield-alt"></i> Reliability</h3>
           <ul>
-            <li><strong>Boot reconciliation</strong> — on restart, the worker fetches all <code>status='active'</code> sessions and reconnects to each IRC channel automatically; no manual recovery</li>
-            <li><strong>HMAC replay protection</strong> — all Next.js → worker calls signed + timestamped; 30-second window rejects stale replays</li>
-            <li><strong>Chaos auto-restart</strong> — win → Realtime <code>UPDATE</code> on <code>sessions.status</code> → play page detects it → 5 s countdown → new session; the streamer never clicks between rounds</li>
+            <li><strong>Boot reconciliation:</strong> on restart, the worker fetches all <code>status='active'</code> sessions and reconnects to each IRC channel automatically; no manual recovery</li>
+            <li><strong>HMAC replay protection:</strong> all Next.js → worker calls signed + timestamped; 30-second window rejects stale replays</li>
+            <li><strong>Chaos auto-restart:</strong> win → Realtime <code>UPDATE</code> on <code>sessions.status</code> → play page detects it → 5 s countdown → new session; the streamer never clicks between rounds</li>
           </ul>
         </div>
       </div>
@@ -872,9 +873,9 @@
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-eye-slash"></i> Answer word never sent to client</h3>
           <ul>
-            <li>The answer lives in <code>sessions.word</code> — stripped from every API response before it leaves the server</li>
+            <li>The answer lives in <code>sessions.word</code>, stripped from every API response before it leaves the server</li>
             <li>The client receives only <code>TileResult[]</code> arrays: correct / present / absent states per tile</li>
-            <li>Cheating is structurally impossible, not just discouraged — there is nothing to intercept</li>
+            <li>Cheating is structurally impossible, not just discouraged: there is nothing to intercept</li>
             <li>The word queue panel is hidden in screenshare and OBS overlay modes</li>
           </ul>
         </div>
@@ -883,7 +884,7 @@
           <ul>
             <li>All chatter stat writes go through a single <code>apply_chatter_event</code> Postgres function</li>
             <li>Before this, six separate <code>UPDATE</code> statements could race when the same chatter played on multiple channels simultaneously, causing drift in win counts and average guesses</li>
-            <li>The RPC serializes everything atomically in one round-trip — also handles guess distribution, appeal rate, clutch-save detection, and skip tracking</li>
+            <li>The RPC serializes everything atomically in one round-trip: also handles guess distribution, appeal rate, clutch-save detection, and skip tracking</li>
           </ul>
         </div>
       </div>
@@ -892,7 +893,7 @@
           <h3 class="case-panel__title"><i class="fas fa-lock"></i> Token encryption at rest</h3>
           <ul>
             <li>Twitch OAuth <code>access_token</code> and <code>refresh_token</code> are encrypted with <strong>AES-256-GCM</strong> before being written to Supabase</li>
-            <li>Encryption key is environment-only (<code>TOKEN_ENCRYPTION_KEY</code>) — a Supabase breach exposes ciphertext, not usable tokens</li>
+            <li>Encryption key is environment-only (<code>TOKEN_ENCRYPTION_KEY</code>): a Supabase breach exposes ciphertext, not usable tokens</li>
             <li>All token read/write paths go through <code>lib/twitch/encrypt.ts</code>; nothing touches the raw token outside that module</li>
           </ul>
         </div>
@@ -909,7 +910,7 @@
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-th"></i> Session-wide guess count</h3>
           <ul>
-            <li>Board-row limit in Suggestion Mode is enforced by <code>getSessionGuessCount(sessionId)</code> — the count of all accepted guesses in the session, not per-player</li>
+            <li>Board-row limit in Suggestion Mode is enforced by <code>getSessionGuessCount(sessionId)</code>, the count of all accepted guesses in the session, not per-player</li>
             <li>Using per-player count was a subtle bug: a chatter whose single guess happened to be the 6th board row would incorrectly trigger game-over for the entire session</li>
           </ul>
         </div>
@@ -971,7 +972,7 @@
             </tr>
             <tr>
               <td>OG images</td>
-              <td>next/og (Satori) — dynamic social preview cards per chatter profile</td>
+              <td>next/og (Satori), dynamic social preview cards per chatter profile</td>
             </tr>
             <tr>
               <td>Analytics</td>
@@ -1007,7 +1008,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -1024,7 +1025,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -1043,8 +1044,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soulitude | Shivam Parab</title>
-  <meta name="description" content="Case study: Soulitude, a Rogue-like 3D dungeon crawler developed in Unreal Engine targeting robust UI mechanics and minimap arrays — by Shivam Parab." />
+  <meta name="description" content="Case study: Soulitude, a roguelike 3D dungeon crawler built in Unreal Engine, focused on its UI systems and minimap, by Shivam Parab." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Soulitude: Rogue-like 3D Case Study | Shivam Parab">
   <meta property="og:description" content="A Rogue-like 3D dungeon crawler built in Unreal Engine during CGD22 Game Jam, focusing on UI architecture and minimap systems.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/soulitude.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/soulitude.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Soulitude: Rogue-like 3D Case Study | Shivam Parab">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -103,7 +105,7 @@
         <ul>
           <li><strong>Minimap Systems:</strong> Programmed real-time orthographic minimap matrices that bind actively to player positional data against the dungeon layout, providing vital navigation info without memory hemorrhage.</li>
           <li><strong>HUD & Widget Blueprints:</strong> Engineered all User Interfaces (HUDs, Menus, health/stamina tracking bars) using Unreal Motion Graphics (UMG), ensuring multi-resolution responsiveness.</li>
-          <li><strong>QA & Iteration:</strong> Instituted rigorous, high-frequency gameplay logic integration tests to pinpoint clipping errors, logic overlaps, and UI desynchronization amidst team commits.</li>
+          <li><strong>QA & Iteration:</strong> Ran frequent gameplay tests after team commits to catch clipping errors, logic overlaps, and UI desyncs.</li>
         </ul>
       </div>
 
@@ -142,7 +144,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -159,7 +161,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -178,8 +180,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

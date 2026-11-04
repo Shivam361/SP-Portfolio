@@ -7,12 +7,13 @@
   <meta name="description" content="Case study: The development, design, and accessibility considerations behind this responsive, dark-themed personal portfolio website." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Portfolio Development Case Study | Shivam Parab">
-  <meta property="og:description" content="A technical deep dive into building a high-performance SPA portfolio with Swup.js, GSAP, and Three.js.">
+  <meta property="og:description" content="How I built this portfolio as a static site with Swup.js page transitions, GSAP motion and Lenis scrolling.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/portfolio-case-study.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/portfolio-case-study.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio Development Case Study | Shivam Parab">
-  <meta name="twitter:description" content="A technical deep dive into building a high-performance SPA portfolio with Swup.js, GSAP, and Three.js.">
+  <meta name="twitter:description" content="How I built this portfolio as a static site with Swup.js page transitions, GSAP motion and Lenis scrolling.">
   <meta name="twitter:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
 
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -64,9 +66,9 @@
       </div>
       <h1 class="case-hero__title">Portfolio <span class="accent">Development</span></h1>
       <p class="case-hero__lead">
-        A high-performance, cinematic <strong>Single Page Application (SPA)</strong> portfolio website built with
-        <strong>Swup.js</strong>, <strong>GSAP</strong>, and <strong>Three.js</strong>. Designed with a refined monochrome aesthetic,
-        rigorous WCAG-compliant accessibility standards, and optimized for 60FPS performance.
+        A static portfolio that behaves like a <strong>single page app</strong>: <strong>Swup.js</strong> swaps pages without a reload,
+        <strong>GSAP</strong> runs the motion and <strong>Lenis</strong> smooths the scroll. Monochrome by design, with a skip link,
+        visible keyboard focus and a reduced-motion mode that shows everything at once.
       </p>
       <div class="case-hero__actions">
         <a href="https://github.com/Shivam361/SP-Portfolio" target="_blank" rel="noopener" class="btn btn--primary">
@@ -93,7 +95,7 @@
       </div>
       <div class="case-prose">
         <p>
-          The primary goal was to build a digital presence that accurately reflects my background in <strong>Software Engineering, Game Development, and UI/UX</strong>. By leveraging modern tools like <strong>Swup.js</strong> and <strong>GSAP</strong>, the site achieves seamless transitions, cinematic animations, and a highly interactive user experience.
+          The primary goal was to build a digital presence that accurately reflects my background in <strong>Software Engineering, Game Development, and UI/UX</strong>. <strong>Swup.js</strong> and <strong>GSAP</strong> let pages change without a white flash and let sections animate in as you scroll.
         </p>
         <p>
           This approach ensures <strong>lightning-fast load times</strong>, a highly customized "dark gaming" aesthetic, and complete control over accessibility features, memory management, and render-blocking resources.
@@ -112,10 +114,10 @@
         <div class="case-panel">
           <h3 class="case-panel__title"><i class="fas fa-rocket"></i> SPA Architecture</h3>
           <ul>
-            <li><strong>Swup.js Seamless Routing</strong> for cinematic page transitions with zero layout shift.</li>
+            <li><strong>Swup.js routing</strong> fades between pages without a full reload.</li>
             <li><strong>Smart Hash Routing</strong> enabling intelligent navigation between deep-linked sections and distinct pages.</li>
             <li><strong>UI Singleton Pattern</strong> caching persistent DOM elements to eliminate redundant queries.</li>
-            <li><strong>Lifecycle Destructors</strong> ensuring WebGL backgrounds and event listeners are safely destroyed and recreated to prevent memory leaks.</li>
+            <li><strong>Lifecycle Destructors</strong> kill ScrollTriggers and listeners before each page swap and rebuild them after, so nothing leaks between pages.</li>
           </ul>
         </div>
         <div class="case-panel">
@@ -184,10 +186,9 @@
         <ul>
           <li><strong>Swup.js</strong> for true Single Page Application (SPA) routing and cinematic view transitions.</li>
           <li><strong>Lenis & GSAP</strong> providing the foundation for custom tick loops and fluid scroll synchronization.</li>
-          <li><strong>Three.js & Vanta.js</strong> orchestrating the interactive webGL particle environments.</li>
-          <li><strong>SplitType & Typed.js</strong> for robust, accessible text manipulation and typewriting engines.</li>
+          <li><strong>SplitType</strong> splits headings into letters and words for the reveal animations.</li>
           <li><strong>Modular CSS3</strong> for highly targeted, component-scoped styling and Custom Properties tracking.</li>
-          <li><strong>Zero CDN Runtime dependencies</strong> — all assets are bundled and served locally for ultra-fast Time-to-Interactive (TTI).</li>
+          <li><strong>Self-hosted libraries:</strong> every JS library and the icon font are served from the site itself; only Google Fonts comes from a CDN.</li>
         </ul>
       </div>
     </div>
@@ -212,7 +213,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -229,7 +230,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -248,8 +249,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

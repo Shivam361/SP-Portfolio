@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theatre Seat Reservation System | Shivam Parab</title>
-  <meta name="description" content="Case study: A collaborative full-stack application managing theatre bookings, real-time seat tracking, and transactional flows using Firebase and Webpack — by Shivam Parab." />
+  <meta name="description" content="Case study: a team-built full-stack theatre booking app with real-time seat tracking and transactional booking flows, using Firebase and Webpack." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="Theatre Seat Reservation System Case Study | Shivam Parab">
   <meta property="og:description" content="A collaborative full-stack application built with Firebase, Webpack, and Selenium for automated E2E testing.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/theatre-booking.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/theatre-booking.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Theatre Seat Reservation System Case Study | Shivam Parab">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -66,7 +68,7 @@
       <p class="case-hero__lead">
         A four-person <strong>full-stack e-commerce platform</strong> handling complex seating matrices,
         <strong>concurrent transactional flows</strong>, and <strong>tiered subscription models</strong>. 
-        Engineered with a robust Selenium testing pipeline and custom Webpack bundling.
+        Tested with Selenium and bundled with a custom Webpack setup.
       </p>
       <div class="case-hero__actions">
         <a href="https://github.com/Shivam361/theatre-booking" target="_blank" rel="noopener" class="btn btn--primary">
@@ -97,7 +99,7 @@
           Moving beyond a simple reservation prototype, this project evolved into a comprehensive <strong>event management and e-commerce platform</strong>. Handling concurrent ticket reservations in a live environment requires tight database rules, stateful client routing, and an impregnable checkout flow.
         </p>
         <p>
-          Architected as a highly optimized <strong>Multi-Page Application (MPA)</strong>, the system isolates execution contexts across pages using advanced Webpack bundling. We established an <strong>end-to-end booking UX</strong> spanning multiple state-dependent pages (Seat Selection &rarr; Discounts &rarr; Summary &rarr; Checkout), supported by secure Firebase authentication and rigorous automated testing.
+          Built as a <strong>multi-page application (MPA)</strong>, with Webpack bundling a separate entry point for each page. We established an <strong>end-to-end booking UX</strong> spanning multiple state-dependent pages (Seat Selection &rarr; Discounts &rarr; Summary &rarr; Checkout), backed by Firebase authentication and automated tests.
         </p>
       </div>
 
@@ -109,7 +111,7 @@
         <ul>
           <li><strong>Automated Testing Pipeline:</strong> Configured and executed the <code>k6</code> load-testing suite to simulate concurrent traffic, and implemented Jest unit-testing for the checkout pricing logic.</li>
           <li><strong>Dynamic Pricing Engine:</strong> Built the algorithmic backend for ticket pricing, linking it securely to Firebase Auth to apply tiered Loyalty Discounts dynamically based on active user sessions.</li>
-          <li><strong>UI & Asset Management:</strong> Engineered the promotional DOM slideshows and resolved complex CSS layout shifts within the Webpack asset pipeline to ensure pixel-perfect rendering across varying viewports.</li>
+          <li><strong>UI & Asset Management:</strong> Engineered the promotional DOM slideshows and resolved complex CSS layout shifts within the Webpack asset pipeline so pages render the same across screen sizes.</li>
         </ul>
       </div>
 
@@ -163,7 +165,7 @@
         <h2 class="section__title">Advanced <span class="accent">Engineering</span></h2>
       </div>
       <div class="case-prose">
-        <p>To deliver a truly robust system, the underlying codebase tackles non-trivial computer science and application state challenges.</p>
+        <p>Under the UI, most of the work was keeping state correct across page loads.</p>
       </div>
       <div class="case-two-col">
         <div class="case-panel">
@@ -189,7 +191,7 @@
         <h2 class="section__title">Quality <span class="accent">Assurance Pipeline</span></h2>
       </div>
       <div class="case-prose">
-        <p>Given the complexity of simulated financial transactions, membership discounts, and seating state-management, we implemented a rigorous set of test boundaries.</p>
+        <p>Given the complexity of simulated financial transactions, membership discounts, and seating state-management, we wrote tests around each of those boundaries.</p>
       </div>
       <div class="case-table-wrap case-panel">
         <table class="case-table">
@@ -237,7 +239,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -254,7 +256,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -273,8 +275,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>

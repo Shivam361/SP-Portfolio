@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevQuest: Adaptive Gamification | Shivam Parab</title>
-  <meta name="description" content="Case study: DevQuest, an academic dissertation exploring adaptive gamification through Unity ML-Agents and Reinforcement Learning — by Shivam Parab." />
+  <title>DevQuest: Adaptive Hints in a Logic Game | Shivam Parab</title>
+  <meta name="description" content="Case study: DevQuest, my MSc Software Engineering dissertation. A Unity game that teaches boolean logic, with hints chosen by a Unity ML-Agents agent." />
   <meta property="og:type" content="article">
   <meta property="og:title" content="DevQuest: Adaptive Gamification Case Study | Shivam Parab">
-  <meta property="og:description" content="Exploring AI-driven adaptive difficulty scaling in Unity using ML-Agents for high-retention educational gamification.">
+  <meta property="og:description" content="A Unity serious game that teaches boolean logic, testing AI-chosen hints (ML-Agents) against fixed hints. MSc Software Engineering dissertation.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/devquest.html">
+  <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/devquest.html" />
   <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DevQuest: Adaptive Gamification Case Study | Shivam Parab">
-  <meta name="twitter:description" content="Exploring AI-driven adaptive difficulty scaling in Unity using ML-Agents for high-retention educational gamification.">
+  <meta name="twitter:description" content="A Unity serious game that teaches boolean logic, testing AI-chosen hints (ML-Agents) against fixed hints. MSc Software Engineering dissertation.">
   <meta name="twitter:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
 
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#swup">Skip to content</a>
 
   <div class="loader" id="loader">
     <p class="loader__logo">SP<span class="accent">.</span></p>
@@ -32,7 +34,7 @@
   <div class="cursor-follower" id="cursorFollower"></div>
 
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo" aria-label="Shivam Parab portfolio home">
+    <a href="index.html" class="nav__logo" aria-label="SP. Shivam Parab, home">
       <span class="nav__logo-text">SP<span class="accent">.</span></span>
     </a>
     <ul class="nav__links" id="navLinks">
@@ -49,7 +51,7 @@
     </button>
   </nav>
 
-  <main id="swup" class="transition-fade">
+  <main id="swup" class="transition-fade" tabindex="-1">
 
   <header class="case-hero" id="case-home">
     <div class="case-hero__bg" id="vanta-bg-case" aria-hidden="true"></div>
@@ -64,21 +66,21 @@
       </div>
       <h1 class="case-hero__title">Dev<span class="accent">Quest</span></h1>
       <p class="case-hero__lead">
-        My MSc Computer Science <strong>Dissertation</strong> exploring how <strong>adaptive difficulty scaling</strong> using <strong>Reinforcement Learning (ML-Agents)</strong> can drastically improve player retention and educational outcomes in serious learning gamification paradigms.
+        My <strong>MSc Software Engineering dissertation</strong>: a Unity serious game that teaches boolean logic, built to test whether <strong>AI-chosen hints (Unity ML-Agents)</strong> help players learn more than fixed hints.
       </p>
       <div class="case-hero__actions">
-        <a href="#" class="btn btn--primary btn--disabled" aria-disabled="true" tabindex="-1">
-          <i class="fas fa-file-pdf"></i> Dissertation (Coming Soon)
+        <a href="https://github.com/Shivam361/DevQuest-AdaptiveAI" target="_blank" rel="noopener" class="btn btn--primary">
+          <i class="fab fa-github"></i> Source on GitHub
         </a>
         <a href="index.html#projects" class="btn btn--outline">
           <i class="fas fa-arrow-left"></i> All projects
         </a>
       </div>
       <div class="case-meta">
-        <span class="tag tag--sm">Academic Research</span>
-        <span class="tag tag--sm">Unity & ML-Agents</span>
-        <span class="tag tag--sm">Machine Learning</span>
-        <span class="tag tag--sm">Gamification</span>
+        <span class="tag tag--sm">MSc Dissertation</span>
+        <span class="tag tag--sm">Unity 6 &amp; C#</span>
+        <span class="tag tag--sm">Unity ML-Agents</span>
+        <span class="tag tag--sm">A/B Study Design</span>
       </div>
     </div>
   </header>
@@ -86,26 +88,26 @@
   <section class="section case-section" id="overview">
     <div class="container">
       <div class="section__header">
-        <p class="section__eyebrow">The Hypothesis</p>
-        <h2 class="section__title">Overview &amp; <span class="accent">Academic Scope</span></h2>
+        <p class="section__eyebrow">What it is</p>
+        <h2 class="section__title">Overview &amp; <span class="accent">Study Design</span></h2>
       </div>
       <div class="case-prose">
         <p>
-          Traditional educational games ship with hand-authored difficulty curves: fixed enemy health values, predetermined puzzle timers, and static resource budgets. These curves are calibrated for an average learner and systematically fail students at the extremes — frustrating high-performers and overwhelming those with limited prior knowledge or neurodivergent processing styles.
+          DevQuest teaches boolean logic (AND, OR, NOT) through 3 puzzle levels. Players are split into two groups. The static group gets fixed hints. The adaptive group gets hints chosen by a Unity ML-Agents <strong>HintAgent</strong>, which looks at retry count, time taken and level, and picks one of 3 hint tiers.
         </p>
         <p>
-          This dissertation proposes and evaluates an alternative: a <strong>Reinforcement Learning agent</strong>, trained in simulation using Unity ML-Agents and PPO, that continuously observes player behavioural signals and adjusts in-game parameters in real time. By treating difficulty as a dynamic policy rather than a fixed schedule, the system aims to keep every player inside their individual flow state — maximising engagement and knowledge retention simultaneously.
+          The proposal described reinforcement learning throughout. What shipped for the exam was a hand-written rule table behind the ML-Agents interface: the agent had no reward signal, so the one training run produced a model trained for 0 steps. Closing that gap after submission is the real engineering story on this page.
         </p>
       </div>
 
       <div class="case-panel case-panel--role">
-        <h3 class="case-panel__title"><i class="fas fa-microscope"></i> Research Focus</h3>
-        <p>
-          The study concentrated on the following execution pillars:
-        </p>
+        <h3 class="case-panel__title"><i class="fas fa-sitemap"></i> Architecture</h3>
         <ul>
-          <li><strong>Agent Training:</strong> Proximal Policy Optimisation (PPO) agents were trained inside isolated Unity simulation environments, receiving reward signals derived from player performance telemetry — penalising premature deaths and rewarding sustained engagement above a target threshold.</li>
-          <li><strong>Adaptive Systems:</strong> At runtime, a lightweight telemetry loop sampled player health, kill rate, and time-per-objective every 10 seconds. The trained policy network consumed these metrics and emitted discrete difficulty adjustments — modifying enemy aggression, spawn density, and puzzle timer windows — without breaking game flow.</li>
+          <li><strong>TaskController:</strong> checks each level&#39;s boolean-logic answers, awards XP and tracks retries.</li>
+          <li><strong>HintAgent (ML-Agents):</strong> observes retries, time, A/B group and level, and chooses a hint tier.</li>
+          <li><strong>AIBranchManager:</strong> assigns the A/B group and keeps it per install.</li>
+          <li><strong>PlayerLogger:</strong> writes every attempt as structured JSON under a pseudonymised participant ID.</li>
+          <li><strong>AssessmentRunner:</strong> builds a pre/post boolean-logic quiz at runtime to measure learning.</li>
         </ul>
       </div>
 
@@ -113,12 +115,12 @@
         <h3 class="case-panel__title"><i class="fas fa-layer-group"></i> Core Technology Stack</h3>
         <div class="case-stack">
           <ul>
-            <li><strong>Unity ML-Agents:</strong> PyTorch-backed reinforcement learning toolkit for game agents.</li>
-            <li><strong>C# Architecture:</strong> Observer patterns for data telemetry collection.</li>
+            <li><strong>Unity 6 &amp; C#:</strong> the game, its levels and all runtime UI.</li>
+            <li><strong>Unity ML-Agents:</strong> the HintAgent and its reward design.</li>
           </ul>
           <ul>
-            <li><strong>Python Scripting:</strong> Data analysis and trajectory graphing.</li>
-            <li><strong>Academic Formatting:</strong> IEEE/Harvard standard technical writing.</li>
+            <li><strong>Unity MCP:</strong> an AI agent driving the live Editor for debugging and checks.</li>
+            <li><strong>Git &amp; git-filter-repo:</strong> history repair and release tagging.</li>
           </ul>
         </div>
       </div>
@@ -128,35 +130,44 @@
   <section class="section case-section case-section--alt" id="conclusion">
     <div class="container">
       <div class="section__header">
-        <p class="section__eyebrow">The Results</p>
-        <h2 class="section__title">Findings &amp; <span class="accent">Conclusion</span></h2>
+        <p class="section__eyebrow">After submission</p>
+        <h2 class="section__title">What I Found <span class="accent">&amp; Fixed</span></h2>
       </div>
       <div class="case-two-col">
         <div class="case-panel">
-          <h3 class="case-panel__title"><i class="fas fa-chart-line"></i> What Was Measured</h3>
+          <h3 class="case-panel__title"><i class="fas fa-bug"></i> Bugs Found in the Live Editor</h3>
           <ul>
-            <li><strong>Session Engagement:</strong> Uninterrupted play duration and voluntary quit events were tracked across both the adaptive-difficulty group and a static-curve control group during structured observation windows.</li>
-            <li><strong>Perceived Difficulty:</strong> Post-session Likert surveys captured how participants rated the balance of challenge — comparing the subjective distribution of responses between both groups.</li>
-            <li><strong>Task Completion:</strong> The proportion of learners reaching each curriculum milestone within the allotted time was compared across conditions to evaluate whether adaptive tuning reduced friction without trivialising content.</li>
+            <li><strong>Hint spam:</strong> a DecisionRequester component in each level scene fired hint decisions on a timer, regardless of what the player did. The C# looked fine; the scene setup was the bug. Removed it from all 3 scenes and confirmed the console went quiet in Play mode.</li>
+            <li><strong>Wrong answers accepted:</strong> the answer check used <code>usesBlue</code> where it needed <code>!usesBlue</code>, so 2 of 3 levels accepted code that only mentioned the excluded colour.</li>
+            <li><strong>Crash on direct load:</strong> opening a level without the menu scene first threw a null reference. Reproduced it by calling the submit method from inside the Editor, then fixed it with self-creating singletons.</li>
           </ul>
         </div>
         <div class="case-panel">
-          <h3 class="case-panel__title"><i class="fas fa-lightbulb"></i> Key Takeaways</h3>
+          <h3 class="case-panel__title"><i class="fas fa-wrench"></i> Engineering Decisions</h3>
           <ul>
-            <li><strong>RL Viability at Small Scale:</strong> The study evaluated whether a compact, locally-trained PPO policy can operate at interactive frame rates inside Unity without a cloud inference backend — addressing a key barrier for indie and educational studio adoption.</li>
-            <li><strong>Accessibility as Architecture:</strong> Dynamic difficulty scaling was framed as a structural accessibility feature rather than an optional setting, avoiding the stigma of manual difficulty selection while accommodating a wider range of cognitive profiles.</li>
-            <li><strong>Future Directions:</strong> The methodology identifies gaze-tracking, biometric telemetry, and longer longitudinal studies as viable extensions that would improve ecological validity beyond the scope of this prototype evaluation.</li>
+            <li><strong>Reward design:</strong> a hint can only be judged by the next attempt, so each episode now stays open from &quot;hint shown&quot; to &quot;next result&quot; instead of ending at once.</li>
+            <li><strong>Data handling:</strong> the ethics form promised participants could delete their data. Added a 2-click &quot;Withdraw &amp; Delete My Data&quot; control that wipes the log and resets the participant ID.</li>
+            <li><strong>Git history:</strong> a 662 MB Python virtualenv in the history blocked every push. Stripped it with git-filter-repo and kept the original exam submission as a tagged release.</li>
           </ul>
         </div>
+      </div>
+
+      <div class="case-panel">
+        <h3 class="case-panel__title"><i class="fas fa-flag"></i> What Is Still Not Done</h3>
+        <ul>
+          <li>No training run has happened since the reward signal was added, so there are no learning results to report yet.</li>
+          <li>The accessibility features in the original proposal (text scaling, narration, colour-blind mode) are not built.</li>
+          <li>This is a small student project, not a claim of publishable research.</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <div class="case-cta-bar">
-    <p>Read the full academic dissertation paper to review the methodology and mathematical findings.</p>
+    <p>The code, the fixes and the original exam submission (as a tagged release) are on GitHub.</p>
     <div class="case-cta-bar__actions">
-      <a href="#" class="btn btn--primary btn--disabled" aria-disabled="true" tabindex="-1">
-        <i class="fas fa-file-pdf"></i> PDF (Coming Soon)
+      <a href="https://github.com/Shivam361/DevQuest-AdaptiveAI" target="_blank" rel="noopener" class="btn btn--primary">
+        <i class="fab fa-github"></i> Open repository
       </a>
       <a href="index.html#contact" class="btn btn--outline">
         <i class="fas fa-envelope"></i> Contact Shivam
@@ -171,7 +182,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo">SP<span class="accent">.</span></a>
-          <p class="footer__copy">&copy; 2026 Shivam Parab. Crafted with passion &amp; pixels.</p>
+          <p class="footer__copy">&copy; 2026 Shivam Parab. Designed and built by Shivam Parab.</p>
         </div>
 
         <div class="footer__github" id="githubActivity">
@@ -188,7 +199,7 @@
 
         <div class="footer__socials">
           <a href="https://github.com/Shivam361" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/shivam-parab-3b747b150/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/shivam-parab-sp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="mailto:parabshivam@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -207,8 +218,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/vendor/vanta.net.min.js"></script>
   <script src="js/vendor/swup.min.js"></script>
   <script src="js/main.js"></script>
 </body>
