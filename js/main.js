@@ -421,7 +421,7 @@ function scrubWordReveal(paras, { start, end, stagger }) {
         start,
         endTrigger: last,
         end,
-        scrub: 2,
+        scrub: 0.6,
       }
     }
   );
@@ -433,13 +433,13 @@ if (typeof SplitType !== 'undefined') {
   document.querySelectorAll('.about__bio').forEach(bio => bioGroups.add(bio.parentElement));
   bioGroups.forEach(group => {
     const paras = Array.from(group.children).filter(el => el.classList.contains('about__bio'));
-    scrubWordReveal(paras, { start: 'top 80%', end: 'bottom 25%', stagger: 0.05 });
+    scrubWordReveal(paras, { start: 'top 90%', end: 'bottom 50%', stagger: 0.05 });
   });
 
   // Case study prose — every <p> in a .case-prose block shares one reveal
   document.querySelectorAll('.case-prose').forEach(prose => {
     const paras = Array.from(prose.querySelectorAll('p'));
-    scrubWordReveal(paras, { start: 'top 82%', end: 'bottom 20%', stagger: 0.04 });
+    scrubWordReveal(paras, { start: 'top 90%', end: 'bottom 50%', stagger: 0.04 });
   });
 }
 
