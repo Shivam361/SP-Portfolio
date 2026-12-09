@@ -10,11 +10,11 @@
   <meta property="og:description" content="A fast-paced 2D Unity platformer featuring procedural generation and state-machine driven enemy AI.">
   <meta property="og:url" content="https://sp-portfolio-nine.vercel.app/monster-slayer.html">
   <link rel="canonical" href="https://sp-portfolio-nine.vercel.app/monster-slayer.html" />
-  <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
+  <meta property="og:image" content="https://sp-portfolio-nine.vercel.app/img/monster-slayer/snow.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Monster Slayer 2D Case Study | Shivam Parab">
   <meta name="twitter:description" content="A fast-paced 2D Unity platformer featuring procedural generation and state-machine driven enemy AI.">
-  <meta name="twitter:image" content="https://sp-portfolio-nine.vercel.app/img/profile.jpg">
+  <meta name="twitter:image" content="https://sp-portfolio-nine.vercel.app/img/monster-slayer/snow.jpg">
 
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/vendor/fontawesome.min.css" />
@@ -76,6 +76,9 @@
         <span class="tag tag--sm">Unity 2D</span>
         <span class="tag tag--sm">C# Object-Oriented</span>
         <span class="tag tag--sm">Game Design</span>
+      </div>
+      <div class="case-hero__preview" id="caseHeroPreview">
+        <img src="img/monster-slayer/snow.jpg" alt="Monster Slayer snow level: a fire mage throws fireballs at the player while a hooded enemy closes in" class="case-hero__preview-img" width="1600" height="903" loading="eager" />
       </div>
     </div>
   </header>
@@ -143,6 +146,48 @@
             <li><strong>Projectile Management:</strong> Instead of rapidly instantiating and destroying memory-heavy prefabs (arrows, magic blasts), the system uses Object Pooling to recycle hidden assets, eradicating Garbage Collection lag spikes on low-end hardware.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section" id="screenshots">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">In game</p>
+        <h2 class="section__title">Gameplay <span class="accent">screenshots</span></h2>
+      </div>
+
+      <div class="ss-gallery ss-gallery--game">
+        <figure class="ss-card ss-card--main">
+          <img src="img/monster-slayer/forest.jpg"
+               alt="Forest level: the player fights a skeleton with a shield while a goblin leaps overhead, with 17 enemies left"
+               class="ss-card__img" width="1600" height="900"
+               loading="lazy" decoding="async">
+          <figcaption class="ss-card__label">
+            <i class="fas fa-tree" aria-hidden="true"></i>
+            Forest level · enemies-left counter · enemy health bars
+          </figcaption>
+        </figure>
+        <figure class="ss-card">
+          <img src="img/monster-slayer/forest-exit.jpg"
+               alt="Forest level exit: with zero enemies left, a Press E prompt appears at the door"
+               class="ss-card__img" width="1600" height="900"
+               loading="lazy" decoding="async">
+          <figcaption class="ss-card__label">
+            <i class="fas fa-door-open" aria-hidden="true"></i>
+            Exit opens once every enemy is down
+          </figcaption>
+        </figure>
+        <figure class="ss-card">
+          <img src="img/monster-slayer/snow.jpg"
+               alt="Snow level: a fire mage casts a stream of fireballs at the player"
+               class="ss-card__img" width="1600" height="903"
+               loading="lazy" decoding="async">
+          <figcaption class="ss-card__label">
+            <i class="fas fa-snowflake" aria-hidden="true"></i>
+            Snow level · ranged caster enemy
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>

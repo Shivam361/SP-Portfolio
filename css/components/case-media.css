@@ -1,0 +1,168 @@
+/* ====================================================
+   CASE MEDIA — hero preview image, screenshot gallery,
+   and project card cover images
+   ==================================================== */
+
+/* ─── HERO PREVIEW IMAGE ─────────────────────────────── */
+.case-hero__preview {
+  margin-top: 40px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(145, 70, 255, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(145, 70, 255, 0.06),
+    0 32px 100px rgba(0, 0, 0, 0.75),
+    0 0 80px -20px rgba(145, 70, 255, 0.2);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.case-hero__preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(15, 6, 32, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.case-hero__preview-dots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.case-hero__preview-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.case-hero__preview-dots span:nth-child(1) { background: #ff5f57; }
+.case-hero__preview-dots span:nth-child(2) { background: #febc2e; }
+.case-hero__preview-dots span:nth-child(3) { background: #28c840; }
+.case-hero__preview-url {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  padding: 3px 12px;
+  letter-spacing: 0.03em;
+}
+.case-hero__preview-live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ef4444;
+  flex-shrink: 0;
+}
+.case-hero__preview-live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: qp-blink 1.4s ease-in-out infinite;
+}
+.case-hero__preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ─── SCREENSHOT GALLERY ─────────────────────────────── */
+/* One large card spanning two rows on the left, two stacked on the right. */
+.ss-gallery {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+.ss-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg-card);
+}
+.ss-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.65), 0 0 0 1px rgba(124,58,237,0.2);
+}
+.ss-card--main { grid-row: span 2; }
+.ss-card__img {
+  width: 100%;
+  height: 210px;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+}
+/* The main image fills whatever height the two stacked cards give the row */
+.ss-card--main .ss-card__img {
+  height: auto;
+  min-height: 420px;
+  flex: 1 1 auto;
+}
+/* Game screenshots: keep the action centred rather than pinned to the top */
+.ss-gallery--game .ss-card__img { object-position: center; }
+
+.ss-card__label {
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ss-card__label i { color: var(--accent-2); font-size: 0.65rem; }
+
+@media (max-width: 768px) {
+  .ss-gallery { grid-template-columns: 1fr; }
+  .ss-card--main { grid-row: auto; }
+  .ss-card__img,
+  .ss-card--main .ss-card__img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ─── PROJECT CARD COVER IMAGES ──────────────────────── */
+/* A real screenshot over the gradient; the gradient stays as the loading fallback. */
+.project-card__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-slow);
+}
+.project-card:hover .project-card__cover { transform: scale(1.04); }
+/* Key art with a logo along the top edge: anchor the crop there */
+.project-card__cover--top { object-position: center top; transform-origin: center top; }
+
+/* Darken the bottom edge so the white tags stay readable on bright shots */
+.project-card__img-wrap--cover { overflow: hidden; }
+.project-card__img-wrap--cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 45%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover .project-card__cover { transform: none; }
+}
