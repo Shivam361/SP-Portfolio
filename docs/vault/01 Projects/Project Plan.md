@@ -1,6 +1,6 @@
 # Project Plan: SP-Portfolio 🚀
 
-> Last updated: 2026-05-03
+> Last updated: 2026-12-10
 
 ---
 
@@ -8,15 +8,23 @@
 
 ### 🔴 High Priority
 
-- [ ] **Production Deployment** — Push final build to `github.io` or `vercel.app`. *Target: ASAP*
-- [ ] **Case Study Media** — Add high-fidelity screenshots, device mockups, or short GIFs to each case study. *Target: Before deployment*
+- [x] **Production Deployment** — Live at https://sp-portfolio-nine.vercel.app, auto-deploys from `main`.
+- [ ] **Case Study Media** — Done for Querdle, Monster Slayer, Soulitude and Samsara (Dec 2026). Still none on DevQuest, Secure Banking, Theatre Booking, Studio Flow.
 - [ ] **WebP Optimization** — Convert all large images in `/img` to WebP to improve load time. *Target: Before deployment*
+
+- [x] **Monster Slayer claims** (2026-12-10) — dropped 'procedural generation' (levels are hand-built), CTA now says Windows download, card button links to itch.io. Object pooling, enemy AI and bosses confirmed true.
+- [x] **Soulitude claims** (2026-12-10) — confirmed true by Shivam: procedurally generated dungeons stay.
+- [ ] **LinkedIn URL mismatch** — site uses `/in/shivam-parab-sp/`, GitHub profile README uses `/in/shivam-parab-3b747b150/`. Pick one and update both.
+- [ ] **GitHub profile repo** (`Shivam361`) — homepage `shivamparab.vercel.app` is a 404; badge says `sp-portfolio.vercel.app` (missing `-nine`).
+- [ ] **Unpublish the Wix site** — still shows the template footer "© 2035 BY KIM TATE".
+- [ ] **Profile photo** — `img/profile.jpg` has a small sparkle mark bottom-right that looks like an AI-tool watermark.
+- [ ] **Repo README** — to-do list is stale: says deployment is pending and the contact form is client-side only (it sends via FormSubmit).
 
 ### 🟡 Medium Priority
 
 - [ ] **Custom Domain** — Secure `shivamparab.dev` and point it at the deployed site. *Target: After deployment*
 - [ ] **Recruiter Analytics** — Integrate privacy-first analytics (Plausible or Vercel Analytics). *Target: After deployment*
-- [ ] **Video Walkthroughs** — Record a 30-second silent "Quick Demo" for each major project, for recruiters. *Target: May 2026*
+- [ ] **Video Walkthroughs** — Game videos added from the old Wix site (Samsara MP4; Monster Slayer and Soulitude via YouTube). Still none for DevQuest or the software projects.
 - [ ] **Dark/Light Theme Toggle** — Implement mode switch using CSS variables. *Target: June 2026*
 
 ### 🟢 Lower Priority
@@ -27,6 +35,14 @@
 ---
 
 ## ✅ Recently Completed
+
+- [x] **Word reveal on scroll** (2026-12-10) — one reveal per text block instead of per paragraph, finishing by mid-screen (start `top 90%`, end `bottom 50%`, scrub 0.6). Pattern in [[Resources/Design/Animation Patterns|Animation Patterns]].
+- [x] **Wix images** (2026-12-09) — screenshots as covers on the Monster Slayer, Samsara and Soulitude cards; hero image + gallery on the Monster Slayer and Soulitude pages; share images set to the game art. In `img/monster-slayer/`, `img/soulitude/`, `img/samsara/`.
+- [x] **Querdle card cover** (2026-12-10) — uses `img/querdle/landing.png`.
+- [x] **Shared media CSS** (2026-12-09) — hero preview, gallery, card cover and video styles in `css/components/case-media.css`; gallery stacks on phones.
+- [x] **Samsara case page** (2026-12-09) — `samsara.html`, Leech Blade spell with flowchart and UML; says plainly it was a bootcamp prototype.
+- [x] **Gameplay videos** (2026-12-10) — Samsara demo as local MP4 (`video/leech-blade-demo.mp4`, 10.3 MB, `preload="none"`); Monster Slayer and Soulitude as click-to-load YouTube embeds.
+- [x] **Samsara Steam link** (2026-12-10) — now https://store.steampowered.com/app/1683570/Samsara/ (was app 2065700).
 
 - [x] **SEO Meta Tags** — Open Graph (OG) and Twitter Card tags integrated.
 - [x] **Contact Pipeline** — FormSubmit.co AJAX integration finalized.

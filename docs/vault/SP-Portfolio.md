@@ -20,5 +20,14 @@ Welcome to the Project-Specific Knowledge Vault for **SP-Portfolio**. This vault
 ### 📦 [[04 Archives]]
 - [[04 Archives/Legacy Content|Legacy Content]] - Older versions of case studies.
 
+## 🔗 Links
+- **Repo**: https://github.com/Shivam361/SP-Portfolio
+- **Live URL**: https://sp-portfolio-nine.vercel.app (Vercel auto-deploys `main`)
+- **Old site (Wix)**: https://parabshivam.wixsite.com/shivamparabportfolio. Its images and videos are now on the new site, so it can be unpublished.
+- **Motion patterns used here**: [[Resources/Design/Animation Patterns|Animation Patterns]]
+
+> [!WARNING] Accuracy
+> Recent commits removed inflated claims. Only state what the source repos, resume or old site support.
+
 ---
 **Link to Main Second Brain:** [[Home|Second Brain Dashboard]]

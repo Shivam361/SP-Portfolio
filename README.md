@@ -83,7 +83,7 @@ It can be deployed seamlessly to any static hosting provider natively:
 
 - **Portfolio:** [sp-portfolio-nine.vercel.app](https://sp-portfolio-nine.vercel.app)
 - **GitHub:** [github.com/Shivam361](https://github.com/Shivam361)
-- **LinkedIn:** [linkedin.com/in/shivam-parab-3b747b150](https://www.linkedin.com/in/shivam-parab-3b747b150/)
+- **LinkedIn:** [linkedin.com/in/shivam-parab-sp](https://www.linkedin.com/in/shivam-parab-sp/)
 
 ## Notes
 
