@@ -400,47 +400,46 @@ gsap.utils.toArray('.case-two-col').forEach(grid => {
   );
 });
 
-// Scrubbing word-opacity reveal — about bio paragraphs
-if (typeof SplitType !== 'undefined' && document.querySelector('.about__bio')) {
-  document.querySelectorAll('.about__bio').forEach(bio => {
-    if (bio.getBoundingClientRect().top < vh * 0.92) return;
-    const bSplit = new SplitType(bio, { types: 'words' });
-    gsap.fromTo(bSplit.words,
-      { opacity: 0.12 },
-      {
-        opacity: 1,
-        ease: 'none',
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: bio,
-          start: 'top 80%',
-          end: 'bottom 25%',
-          scrub: 2,
-        }
+// Scrubbing word-opacity reveal across a whole block of paragraphs: one
+// timeline and one trigger per block, so the words light up in reading order
+// from the first paragraph to the last instead of each <p> running its own.
+function scrubWordReveal(paras, { start, end, stagger }) {
+  if (!paras.length) return;
+  const first = paras[0];
+  const last = paras[paras.length - 1];
+  if (first.getBoundingClientRect().top < vh * 0.92) return;
+  const words = paras.flatMap(p => new SplitType(p, { types: 'words' }).words || []);
+  if (!words.length) return;
+  gsap.fromTo(words,
+    { opacity: 0.12 },
+    {
+      opacity: 1,
+      ease: 'none',
+      stagger,
+      scrollTrigger: {
+        trigger: first,
+        start,
+        endTrigger: last,
+        end,
+        scrub: 2,
       }
-    );
-  });
+    }
+  );
 }
 
-// Scrubbing word-opacity reveal — case study prose paragraphs
-if (typeof SplitType !== 'undefined' && document.querySelector('.case-prose')) {
-  document.querySelectorAll('.case-prose p').forEach(p => {
-    if (p.getBoundingClientRect().top < vh * 0.92) return;
-    const pSplit = new SplitType(p, { types: 'words' });
-    gsap.fromTo(pSplit.words,
-      { opacity: 0.12 },
-      {
-        opacity: 1,
-        ease: 'none',
-        stagger: 0.04,
-        scrollTrigger: {
-          trigger: p,
-          start: 'top 82%',
-          end: 'bottom 20%',
-          scrub: 2,
-        }
-      }
-    );
+if (typeof SplitType !== 'undefined') {
+  // About bio — all .about__bio paragraphs in a block share one reveal
+  const bioGroups = new Set();
+  document.querySelectorAll('.about__bio').forEach(bio => bioGroups.add(bio.parentElement));
+  bioGroups.forEach(group => {
+    const paras = Array.from(group.children).filter(el => el.classList.contains('about__bio'));
+    scrubWordReveal(paras, { start: 'top 80%', end: 'bottom 25%', stagger: 0.05 });
+  });
+
+  // Case study prose — every <p> in a .case-prose block shares one reveal
+  document.querySelectorAll('.case-prose').forEach(prose => {
+    const paras = Array.from(prose.querySelectorAll('p'));
+    scrubWordReveal(paras, { start: 'top 82%', end: 'bottom 20%', stagger: 0.04 });
   });
 }
 
