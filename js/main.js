@@ -1171,6 +1171,27 @@ function initQpDemo() {
   startDemo();
 }
 
+// ─── YOUTUBE FACADES ──────────────────────────────────
+// Each YouTube video starts as a plain link with a local poster. A click
+// swaps in the no-cookie embed, so nothing loads from YouTube until the
+// visitor asks for it. Delegated on document, so it survives Swup visits.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-yt-id]');
+  if (!link) return;
+  // Modified clicks still open YouTube in a new tab
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.dataset.ytId) + '?autoplay=1&rel=0';
+  iframe.title = link.dataset.ytTitle || 'YouTube video';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.allowFullscreen = true;
+  iframe.className = 'video-frame__media';
+  link.replaceWith(iframe);
+  iframe.focus();
+});
+
 // Call initialization immediately on the first hard-load
 initPage();
 initPage2();
