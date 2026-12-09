@@ -138,6 +138,38 @@
   }
 }
 
+/* One screenshot on its own: full width and uncropped, so HUD edges stay in view */
+.ss-gallery--single {
+  grid-template-columns: 1fr;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.ss-gallery--single .ss-card__img { height: auto; }
+
+/* Diagrams: never cropped. Column widths follow each image's aspect ratio
+   (flowchart 1147x982, class diagram 511x531) so both sit at the same height. */
+.ss-gallery--diagrams {
+  grid-template-columns: 1.168fr 0.962fr;
+  grid-template-rows: auto;
+  align-items: start;
+  margin-top: 32px;
+}
+.ss-gallery--diagrams .ss-card > a { display: block; }
+.ss-gallery--diagrams .ss-card__img { height: auto; }
+/* Small source image: never stretch it past its natural width */
+.ss-card--small {
+  width: 100%;
+  max-width: 513px;
+  justify-self: center;
+}
+.ss-gallery--diagrams + .case-two-col { margin-top: 24px; }
+
+@media (max-width: 768px) {
+  .ss-gallery--diagrams { grid-template-columns: 1fr; }
+  .ss-gallery--single .ss-card__img,
+  .ss-gallery--diagrams .ss-card__img { aspect-ratio: auto; }
+}
+
 /* ─── PROJECT CARD COVER IMAGES ──────────────────────── */
 /* A real screenshot over the gradient; the gradient stays as the loading fallback. */
 .project-card__cover {
