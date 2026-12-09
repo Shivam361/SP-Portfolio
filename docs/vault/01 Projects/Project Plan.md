@@ -14,8 +14,8 @@
 
 - [x] **Monster Slayer claims** (2026-12-10) — dropped 'procedural generation' (levels are hand-built), CTA now says Windows download, card button links to itch.io. Object pooling, enemy AI and bosses confirmed true.
 - [x] **Soulitude claims** (2026-12-10) — confirmed true by Shivam: procedurally generated dungeons stay.
-- [ ] **LinkedIn URL mismatch** — site uses `/in/shivam-parab-sp/`, GitHub profile README uses `/in/shivam-parab-3b747b150/`. Pick one and update both.
-- [ ] **GitHub profile repo** (`Shivam361`) — homepage `shivamparab.vercel.app` is a 404; badge says `sp-portfolio.vercel.app` (missing `-nine`).
+- [x] **LinkedIn URL** (2026-12-10) — `/in/shivam-parab-sp/` everywhere: site, repo README, resume markdown, GitHub profile README.
+- [x] **GitHub profile repo** (2026-12-10) — homepage set to sp-portfolio-nine.vercel.app; badge text fixed; dead github.io "Live Portfolio" link now points at Vercel.
 - [ ] **Unpublish the Wix site** — still shows the template footer "© 2035 BY KIM TATE".
 - [ ] **Profile photo** — `img/profile.jpg` has a small sparkle mark bottom-right that looks like an AI-tool watermark.
 - [ ] **Repo README** — to-do list is stale: says deployment is pending and the contact form is client-side only (it sends via FormSubmit).
